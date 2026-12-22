@@ -1,99 +1,69 @@
-<p align="center">
-<img 
-    src="./assets/cover.png"
-    width="300"
-/>
-</p>
+# O Retorno do DAX: O lado luminoso do Power BI Project
 
-<p align="center">
-<a href="https://dio.me/">
-    <img 
-        src="https://img.shields.io/badge/DIO-Code_The_Future-28DA77?logo=youtube" 
-        alt="DIO - Code The Future">
-</a>
-<a href="https://dio.me/">
-<img 
-    src="https://img.shields.io/badge/🔴_LIVE_CODE-FF5E72" 
-    alt="🔴 LIVE CODE">
-</a>
-</p>
+Podcast de tecnologia criado **100% com Inteligência Artificial** — nome, roteiro, capa e voz gerados por IA. Projeto desenvolvido como desafio criativo de prompt engineering da [DIO](https://dio.me).
 
-<p align="center">
-    preview do podcast
-</p>
+![Capa do podcast](assets/capa.jpeg)
 
-<div align="center">
-    <audio src="output/podcast_editado.MP3" controls title="Podcast editado"></audio>
-</div>
+## O Episódio 1
 
-# Projeto Podcast Gerado por I.A.s
+Que a Força dos dados esteja com você! No episódio de estreia, o apresentador Fred explica, em um tom descontraído e cheio de referências a Star Wars, o que é o **Power BI Project (PBIP)**, o que muda em relação ao tradicional `.pbix` e como o formato organiza relatório e modelo semântico em pastas abertas.
 
+- **Áudio:** [`output/episodio_01.wav`](output/episodio_01.wav)
+- **Roteiro final:** [`output/roteiro_o_retorno_do_dax.md`](output/roteiro_o_retorno_do_dax.md)
 
- > ℹ️ **NOTE:** Este é o repositório desenvolvido durante uma live no Youtube em parceria com a [DIO](https://dio.me)
+## Como foi feito
 
-Projeto com o objetivo de gerar um podcast utilizando ferramentas de IA através de prompts mais trabalhado.
+### 1. Nome do podcast — Gemini
 
-Utilizer uma esteira de prompts para gerar cada etapa do processo criativo.
+Com o prompt em [`src/prompts/01-nome-podcast.md`](src/prompts/01-nome-podcast.md), pedi 5 sugestões de nomes com trocadilhos nerds (Star Wars, Harry Potter, Senhor dos Anéis) e uma palavra forte ligada ao Power BI. O Gemini sugeriu:
 
-## 💻 Tecnologias utilizadas no projeto
+1. A Sociedade do Power BI: Um projeto para todos governar
+2. Power BI e a Ordem do DAX: Dicas e feitiços para dominar seus dados
+3. **O Retorno do DAX: O lado luminoso do Power BI Project** *(escolhido)*
+4. Power BI e o Prisioneiro do Excel: A fuga rumo aos projetos modernos
+5. O Império do Power Query: Novidades na galáxia dos dados
 
-- [ChatGPT](https://chat.openai.com/) 
-- [MidJourney](https://www.midjourney.com/app/)
-- [ElevenLabs](https://beta.elevenlabs.io/)
-- [Capcut](https://www.capcut.com/pt-br/)
+### 2. Roteiro — Gemini
 
-## ✨ Como foi feito ?
+O prompt em [`src/prompts/02-roteiro-ep01.md`](src/prompts/02-roteiro-ep01.md) define a estrutura do episódio (introdução, contexto, duas curiosidades e finalização) com regras claras:
 
-- Roteiro gerado via chatgpt
-- Audio gerado pela elevenLabs
-- Midjourney Para gerar capas
-- Capcut para tratar aúdio e adicionar sons de fundo
+- tom descontraído e nerd, com referências a Star Wars;
+- apresentado por uma única pessoa (Fred);
+- apenas texto falado, sem rubricas ou formatação;
+- no máximo **2 minutos** e **1500 caracteres**.
 
-## 📚 Materiais
+### 3. Capa — Nano Banana (geração de imagem)
 
-- [Link da live no Youtube](https://www.youtube.com)
-- [Notion Template](https://helpful-jump-17b.notion.site/PAS-Podcast-AI-Studio-210489e15d7a4a73b743bb159e45d06f?pvs=4)
-- [Editor de aúdio](https://www.capcut.com/editor?from_page=landing_page&__action_from=picture_V%C3%ADdeos%20profissionais%20em%20minutos,%20n%C3%A3o%20em%20horas.)
+O prompt em [`src/prompts/03-capa-podcast.md`](src/prompts/03-capa-podcast.md) gerou a capa em proporção `1:1`, usando uma foto de referência do apresentador: podcaster ao microfone com dashboards holográficos em azul e dourado, estilo painel de nave espacial.
 
+### 4. Voz e áudio — IA de texto-para-fala
 
-## 🛠️ Instruções de execução
+O roteiro final foi convertido em áudio com Google AI Studio — Gemini 3.8 Flash TTS, voz Sadaltager, 1m46s, gerando o `episodio_01.wav`.
 
-Utilize os prompts dentro do link do `Notion` fornecido na parte de `Materiais` para criar um podcast de maneira automatizada, para isso siga o passo a passo abaixo.
+## Estrutura do repositório
 
-- 🤖 1. Use os prompts de roteiro no `chagpt`
-- 🤖 2. Use os prompts de roteiro gerados pelo chatgpt no  `ElevenLabs`
-- 🤖 3. Use os prompts de artes no `midjourney`
+```
+├── assets/
+│   └── capa.jpeg                        # Capa gerada por IA (exibida no README)
+├── output/
+│   ├── episodio_01.wav                  # Áudio do episódio 1
+│   └── roteiro_o_retorno_do_dax.md      # Roteiro final do episódio
+├── src/
+│   └── prompts/
+│       ├── 01-nome-podcast.md           # Prompt usado para gerar o nome (Gemini)
+│       ├── 02-roteiro-ep01.md           # Prompt usado para gerar o roteiro (Gemini)
+│       └── 03-capa-podcast.md           # Prompt usado para gerar a capa (Nano Banana)
+└── README.MD
+```
 
-## 👨‍💻 Expert
+## Ferramentas utilizadas
 
-<p>
-    <img 
-      align=left 
-      margin=10 
-      width=80 
-      src="https://avatars.githubusercontent.com/u/37452836?v=4"
-    />
-    <p>&nbsp&nbsp&nbspFelipe Aguiar<br>
-    &nbsp&nbsp&nbsp
-    <a 
-        href="https://github.com/felipeAguiarCode">
-        GitHub
-    </a>
-    &nbsp;|&nbsp;
-    <a 
-        href="www.linkedin.com/in/felipe-exe">
-        LinkedIn
-    </a>
-    &nbsp;|&nbsp;
-    <a 
-        href="https://www.instagram.com/felipeaguiar.exe/">
-        Instagram
-    </a>
-    &nbsp;|&nbsp;</p>
-</p>
-<br/><br/>
-<p>
+| Ferramenta | Uso |
+|------------|-----|
+| Google Gemini | Nome do podcast e roteiro do episódio |
+| Nano Banana (Google) | Capa do podcast |
+| IA de texto-para-fala | Narração do episódio |
 
 ---
 
-⌨️ com 💜 por [Felipe Aguiar](https://github.com/felipeAguiarCode)
+*Que a Força dos dados esteja com você.* 🎙️
